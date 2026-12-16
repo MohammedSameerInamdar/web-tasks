@@ -1,0 +1,26 @@
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f2f6ff;
+    font-family: Arial, sans-serif;
+}
+
+.box {
+    padding: 40px;
+    border-radius: 12px;
+    background-color: white;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.title {
+    margin-bottom: 10px;
+    color: #1e3a8a;
+}
+
+.note {
+    color: #666;
+}
