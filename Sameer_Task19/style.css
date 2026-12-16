@@ -1,0 +1,326 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background-color: #f5f7fa;
+    color: #2b3440;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 8%;
+    background-color: white;
+}
+
+.logo {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #666;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.nav-user {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.username {
+    padding: 5px 12px;
+    border-radius: 12px;
+    background-color: #e0f4ff;
+    color: #1e9bf0;
+    font-size: 11px;
+}
+
+.logout-btn {
+    padding: 5px 12px;
+    border: none;
+    border-radius: 6px;
+    background-color: #ffe0e3;
+    color: #e5202e;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    background-color: #e5202e;
+    color: white;
+}
+
+/* ---------- Page layout ---------- */
+.page {
+    display: flex;
+    gap: 15px;
+    padding: 30px 8%;
+}
+
+.left-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 42%;
+}
+
+.right-section {
+    width: 58%;
+    align-self: flex-start;
+}
+
+.card {
+    padding: 18px;
+    border-radius: 10px;
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* ---------- Added items ---------- */
+.card-title {
+    margin-bottom: 12px;
+    font-size: 15px;
+    text-align: center;
+}
+
+.table-head {
+    display: flex;
+    padding: 6px 8px;
+    background-color: #f1f4f8;
+    color: #555;
+    font-size: 11px;
+}
+
+.col-sno {
+    width: 12%;
+}
+
+.col-name {
+    width: 65%;
+}
+
+.col-price {
+    width: 23%;
+    text-align: right;
+}
+
+.items-list {
+    min-height: 130px;
+    padding-top: 6px;
+}
+
+.item-row {
+    display: flex;
+    padding: 7px 8px;
+    font-size: 12px;
+    color: #555;
+}
+
+.empty-state {
+    padding-top: 20px;
+    text-align: center;
+}
+
+.empty-icon {
+    font-size: 22px;
+}
+
+.empty-title {
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.empty-sub {
+    margin-top: 2px;
+    font-size: 10px;
+    color: #999;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* ---------- Booking form ---------- */
+.form-title {
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+.form-label {
+    display: block;
+    margin: 8px 0 4px 0;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.form-input {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #e3e6ea;
+    border-radius: 6px;
+    font-size: 11px;
+}
+
+.form-input:focus-visible {
+    outline: 2px solid #5b5ff7;
+}
+
+.form-row {
+    display: flex;
+    gap: 10px;
+}
+
+.form-col {
+    flex: 1;
+}
+
+.book-btn {
+    width: 100%;
+    margin-top: 14px;
+    padding: 11px;
+    border: none;
+    border-radius: 6px;
+    background-color: #5b5ff7;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* look of the button when no items are added */
+.book-btn.disabled {
+    background-color: #dcddff;
+}
+
+.message {
+    margin-top: 8px;
+    font-size: 11px;
+}
+
+.message.error {
+    color: #e5202e;
+}
+
+.message.success {
+    color: #1f9d55;
+}
+
+/* ---------- Right section ---------- */
+.browse-title {
+    font-size: 18px;
+}
+
+.browse-desc {
+    margin: 4px 0 15px 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #eee;
+    color: #777;
+    font-size: 12px;
+}
+
+.service-img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.service-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 10px 0;
+}
+
+.service-name {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.service-price {
+    color: #4b4fd9;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.service-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.skip-btn {
+    flex: 1;
+    padding: 9px;
+    border: none;
+    border-radius: 6px;
+    background-color: #ffe9ec;
+    color: #e5202e;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.add-btn {
+    flex: 3;
+    padding: 9px;
+    border: none;
+    border-radius: 6px;
+    background-color: #e5f6e8;
+    color: #1f9d55;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.skip-btn:hover {
+    background-color: #ffd3d9;
+}
+
+.add-btn:hover {
+    background-color: #cfeed5;
+}
+
+.cart-note {
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid #eee;
+    color: #4b4fd9;
+    font-size: 11px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 800px) {
+    .page {
+        flex-direction: column;
+    }
+
+    .left-section,
+    .right-section {
+        width: 100%;
+    }
+
+    .nav-links {
+        display: none;
+    }
+}

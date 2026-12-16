@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation bar -->
+    <nav class="navbar">
+        <div class="logo">Logo</div>
+
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Services</a>
+            <a href="#">About Us</a>
+            <a href="#">Contact Us</a>
+        </div>
+
+        <div class="nav-user">
+            <span class="username">Mohammed</span>
+            <button class="logout-btn">Logout</button>
+        </div>
+    </nav>
+
+    <main class="page">
+
+        <!-- Left section -->
+        <div class="left-section">
+
+            <!-- Added items -->
+            <div class="card">
+                <h3 class="card-title">Added Items</h3>
+
+                <div class="table-head">
+                    <span class="col-sno">S.No</span>
+                    <span class="col-name">Service Name</span>
+                    <span class="col-price">Price</span>
+                </div>
+
+                <div id="itemsList" class="items-list"></div>
+
+                <div class="total-row">
+                    <span>Total Amount</span>
+                    <span id="totalAmount">&#8377; 0</span>
+                </div>
+            </div>
+
+            <!-- Booking form -->
+            <div class="card">
+                <h4 class="form-title">Book Now</h4>
+
+                <label class="form-label" for="fullName">Full Name</label>
+                <input type="text" id="fullName" class="form-input" placeholder="John Doe">
+
+                <div class="form-row">
+                    <div class="form-col">
+                        <label class="form-label" for="email">Email ID</label>
+                        <input type="email" id="email" class="form-input" placeholder="mail@gmail.com">
+                    </div>
+                    <div class="form-col">
+                        <label class="form-label" for="phone">Phone Number</label>
+                        <input type="text" id="phone" class="form-input" placeholder="0000000000">
+                    </div>
+                </div>
+
+                <label class="form-label" for="password">Password</label>
+                <input type="password" id="password" class="form-input" placeholder="Password">
+
+                <button id="bookBtn" class="book-btn disabled">Book now</button>
+                <p id="message" class="message"></p>
+            </div>
+        </div>
+
+        <!-- Right section -->
+        <div class="right-section card">
+            <h2 class="browse-title">Browse Our Services</h2>
+            <p class="browse-desc">Click on the add to cart button to add the services to your cart or press skip</p>
+
+            <div class="service-box">
+                <img id="serviceImg" class="service-img" src="" alt="Service">
+
+                <div class="service-info">
+                    <span id="serviceName" class="service-name"></span>
+                    <span id="servicePrice" class="service-price"></span>
+                </div>
+
+                <div class="service-buttons">
+                    <button id="skipBtn" class="skip-btn">Skip Item &#8854;</button>
+                    <button id="addBtn" class="add-btn">Add Item &#8853;</button>
+                </div>
+            </div>
+
+            <p class="cart-note">&#9432; Add the items to the cart and book now</p>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
