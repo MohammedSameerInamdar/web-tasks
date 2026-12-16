@@ -1,0 +1,600 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #f5f7fa;
+    color: #2b3440;
+}
+
+/* ================= Navbar ================= */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 8%;
+    background-color: white;
+}
+
+.logo {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+}
+
+.nav-links a {
+    color: #555;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    color: #3fa9f5;
+}
+
+.nav-user {
+    padding: 8px 20px;
+    border-radius: 6px;
+    background-color: #e0f4ff;
+    color: #1e9bf0;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* ================= Hero ================= */
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 50px 8%;
+    background-color: white;
+}
+
+.hero-left {
+    width: 48%;
+}
+
+.hero-title {
+    margin-bottom: 18px;
+    font-size: 40px;
+    line-height: 1.25;
+    color: #4a5560;
+}
+
+.hero-title span {
+    color: #3fa9f5;
+}
+
+.hero-desc {
+    margin-bottom: 28px;
+    color: #99a3ad;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.hero-btn {
+    display: inline-block;
+    padding: 13px 28px;
+    border-radius: 8px;
+    background-color: #3fa9f5;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: transform 0.2s;
+}
+
+.hero-btn:hover {
+    transform: scale(1.05);
+}
+
+.hero-right {
+    display: flex;
+    justify-content: center;
+    width: 48%;
+}
+
+.hero-img {
+    width: 70%;
+    border-radius: 16px;
+}
+
+/* ================= Achievements ================= */
+.achievements {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 35px 8%;
+    background-color: #3fa9f5;
+    color: #1e2a36;
+}
+
+.ach-title {
+    font-size: 26px;
+}
+
+.ach-list {
+    display: flex;
+    gap: 40px;
+}
+
+.ach-item {
+    padding-left: 40px;
+    border-left: 1px solid rgba(0, 0, 0, 0.25);
+}
+
+.ach-item:first-child {
+    padding-left: 0;
+    border-left: none;
+}
+
+.ach-item h3 {
+    font-size: 20px;
+}
+
+.ach-item p {
+    font-size: 12px;
+}
+
+/* ================= Booking ================= */
+.booking {
+    display: flex;
+    gap: 15px;
+    padding: 50px 8%;
+}
+
+.card {
+    padding: 22px;
+    border-radius: 12px;
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.services-card {
+    width: 58%;
+    align-self: flex-start;
+}
+
+.right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 42%;
+}
+
+.services-title {
+    font-size: 24px;
+}
+
+.services-desc {
+    margin: 4px 0 18px 0;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #eee;
+    color: #777;
+    font-size: 12px;
+}
+
+.service-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.service-name {
+    font-size: 13px;
+}
+
+.service-price {
+    margin-left: 6px;
+    color: #4b4fd9;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.service-btn {
+    width: 130px;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background-color: #f1f3f4;
+    color: #333;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.service-btn:hover {
+    background-color: #e3e6e8;
+}
+
+/* button after the item is added */
+.service-btn.remove {
+    background-color: #ffeef0;
+    color: #e5202e;
+}
+
+.cart-note {
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid #eee;
+    color: #4b4fd9;
+    font-size: 12px;
+}
+
+/* Added items */
+.added-title {
+    margin-bottom: 12px;
+    font-size: 15px;
+    text-align: center;
+}
+
+.table-head {
+    display: flex;
+    padding: 6px 8px;
+    background-color: #f1f4f8;
+    color: #555;
+    font-size: 11px;
+}
+
+.col-sno {
+    width: 12%;
+}
+
+.col-name {
+    width: 63%;
+}
+
+.col-price {
+    width: 25%;
+    text-align: right;
+}
+
+.items-list {
+    min-height: 120px;
+    padding-top: 6px;
+}
+
+.item-row {
+    display: flex;
+    padding: 7px 8px;
+    border-bottom: 1px solid #f0f0f0;
+    color: #555;
+    font-size: 12px;
+}
+
+.empty-state {
+    padding-top: 15px;
+    text-align: center;
+}
+
+.empty-icon {
+    font-size: 24px;
+}
+
+.empty-title {
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.empty-sub {
+    margin-top: 2px;
+    color: #999;
+    font-size: 10px;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Book now form */
+.book-title {
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+.form-label {
+    display: block;
+    margin: 8px 0 4px 0;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.form-input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #e3e6ea;
+    border-radius: 6px;
+    font-size: 11px;
+}
+
+.form-input:focus-visible,
+.news-input:focus-visible {
+    outline: 2px solid #5b5ff7;
+}
+
+.form-row {
+    display: flex;
+    gap: 10px;
+}
+
+.form-col {
+    flex: 1;
+}
+
+.book-btn {
+    width: 100%;
+    margin-top: 16px;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background-color: #5b5ff7;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.book-btn.disabled {
+    background-color: #dcddff;
+}
+
+.message {
+    margin-top: 8px;
+    font-size: 11px;
+}
+
+.message.error {
+    color: #e5202e;
+}
+
+.message.success {
+    color: #1f9d55;
+    font-weight: bold;
+}
+
+.message.info {
+    color: #5b5ff7;
+}
+
+/* ================= Quality section ================= */
+.quality {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 50px 10%;
+    background-color: white;
+}
+
+.quality-item {
+    flex: 1;
+    text-align: center;
+}
+
+.quality-icon {
+    font-size: 40px;
+}
+
+.quality-item h4 {
+    margin: 10px 0 8px 0;
+    font-size: 14px;
+}
+
+.quality-item p {
+    color: #888;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+/* ================= Newsletter ================= */
+.newsletter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 50px 10%;
+    background-color: #3fa9f5;
+    color: white;
+}
+
+.news-title {
+    width: 40%;
+    font-size: 28px;
+    line-height: 1.2;
+}
+
+.news-form {
+    width: 55%;
+}
+
+.news-inputs {
+    display: flex;
+    gap: 12px;
+}
+
+.news-input {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.25);
+    color: white;
+    font-size: 13px;
+}
+
+.news-input::placeholder {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.subscribe-btn {
+    width: 48%;
+    margin-top: 12px;
+    padding: 12px;
+    border: none;
+    border-radius: 4px;
+    background-color: white;
+    color: #3fa9f5;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.subscribe-btn:hover {
+    background-color: #eaf6ff;
+}
+
+.news-message {
+    margin-top: 10px;
+    font-size: 12px;
+}
+
+/* ================= Footer ================= */
+.footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 45px 10%;
+    background-color: #f5f7fa;
+}
+
+.footer-about {
+    width: 25%;
+}
+
+.footer-logo {
+    margin-bottom: 16px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.footer h5 {
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.footer p {
+    color: #666;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.footer-col a {
+    display: block;
+    margin-bottom: 4px;
+    color: #666;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.footer-col a:hover {
+    color: #3fa9f5;
+}
+
+.social-row {
+    display: flex;
+    gap: 10px;
+}
+
+.footer-col .social-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 26px;
+    height: 26px;
+    margin: 0;
+    border: 2px solid #2b3440;
+    border-radius: 50%;
+    color: #2b3440;
+    font-size: 9px;
+    font-weight: bold;
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 900px) {
+    .navbar {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .hero,
+    .booking,
+    .quality,
+    .newsletter,
+    .footer,
+    .achievements {
+        flex-direction: column;
+    }
+
+    .hero-left,
+    .hero-right,
+    .services-card,
+    .right-col,
+    .news-title,
+    .news-form,
+    .footer-about {
+        width: 100%;
+    }
+
+    .hero {
+        gap: 30px;
+    }
+
+    .hero-title {
+        font-size: 30px;
+    }
+
+    .hero-img {
+        width: 60%;
+    }
+
+    .achievements {
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .quality,
+    .newsletter {
+        gap: 25px;
+    }
+
+    .subscribe-btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 550px) {
+    .nav-links {
+        gap: 14px;
+    }
+
+    .ach-list {
+        gap: 20px;
+    }
+
+    .ach-item {
+        padding-left: 20px;
+    }
+
+    .news-inputs {
+        flex-direction: column;
+    }
+
+    .service-btn {
+        width: 105px;
+    }
+}
