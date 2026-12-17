@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 135 40" width="135" height="40">
+  <rect width="135" height="40" rx="5" fill="#000" stroke="#a6a6a6"/>
+  <polygon points="12,8 12,32 26,20" fill="#3bccff"/>
+  <polygon points="12,8 26,20 31,15" fill="#48ff48"/>
+  <polygon points="12,32 26,20 31,25" fill="#ff3a44"/>
+  <polygon points="31,15 38,20 31,25 26,20" fill="#ffd400"/>
+  <text x="44" y="15" font-family="Arial, sans-serif" font-size="7" fill="#fff">GET IT ON</text>
+  <text x="44" y="30" font-family="Arial, sans-serif" font-size="15" fill="#fff">Google play</text>
+</svg>

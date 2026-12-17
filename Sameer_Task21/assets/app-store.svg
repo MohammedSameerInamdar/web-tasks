@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" width="120" height="40">
+  <rect width="120" height="40" rx="5" fill="#000" stroke="#a6a6a6"/>
+  <circle cx="19" cy="21" r="8" fill="#fff"/>
+  <circle cx="23" cy="14" r="2.5" fill="#fff"/>
+  <text x="34" y="15" font-family="Arial, sans-serif" font-size="7" fill="#fff">Download on the</text>
+  <text x="34" y="30" font-family="Arial, sans-serif" font-size="16" fill="#fff">App Store</text>
+</svg>
