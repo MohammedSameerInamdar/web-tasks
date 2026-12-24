@@ -1,0 +1,163 @@
+==============================================================
+ TEST LOGS - Node.js http server (Sameer_Task31)
+ Date: 2026-12-24 | Node v22.23.5
+==============================================================
+
+---- 1. Automatic tests (npm test) ----
+PASS  GET /home  ->  200
+PASS  GET /about  ->  200
+PASS  GET /contact  ->  200
+PASS  GET /services (extra route)  ->  200
+PASS  GET /api/status (extra route, JSON)  ->  200
+PASS  GET / redirects to /home  ->  301
+PASS  GET /home/ (trailing slash)  ->  200
+PASS  GET /home?ref=test (query string)  ->  200
+PASS  GET /css/style.css  ->  200
+PASS  HEAD /home (headers only)  ->  200
+PASS  GET /pricing (unknown route) -> custom 404  ->  404
+PASS  GET /css/missing.css -> 404  ->  404
+PASS  GET /../server.js (path trick) -> 404  ->  404
+PASS  GET /<script> (html in url is escaped)  ->  404
+PASS  POST /home -> 405  ->  405
+PASS  DELETE /about -> 405  ->  405
+PASS  GET /%E0%A4%A (bad url) -> 400  ->  400
+17 of 17 tests passed
+
+---- 2. Manual requests with curl (server running on port 3000) ----
+
+$ curl -i http://localhost:3000/home
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Content-Length: 2565
+X-Content-Type-Options: nosniff
+Date: Thu, 24 Dec 2026 09:17:26 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+$ curl -i http://localhost:3000/about
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Content-Length: 2265
+X-Content-Type-Options: nosniff
+Date: Thu, 24 Dec 2026 09:17:26 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+$ curl -i http://localhost:3000/contact
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Content-Length: 2038
+X-Content-Type-Options: nosniff
+Date: Thu, 24 Dec 2026 09:17:26 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+$ curl -i http://localhost:3000/services
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Content-Length: 2239
+X-Content-Type-Options: nosniff
+Date: Thu, 24 Dec 2026 09:17:26 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+$ curl -i http://localhost:3000/api/status
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Content-Length: 251
+X-Content-Type-Options: nosniff
+Date: Thu, 24 Dec 2026 09:17:26 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{
+  "status": "ok",
+  "server": "Laundry Wallah Node.js server",
+  "nodeVersion": "v22.23.5",
+
+$ curl -i http://localhost:3000/
+HTTP/1.1 301 Moved Permanently
+Location: /home
+Content-Length: 0
+Date: Thu, 24 Dec 2026 09:17:26 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+
+$ curl -i http://localhost:3000/pricing   (unknown route)
+HTTP/1.1 404 Not Found
+Content-Type: text/html; charset=utf-8
+Content-Length: 1441
+X-Content-Type-Options: nosniff
+Date: Thu, 24 Dec 2026 09:17:26 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+
+$ curl -i -X POST http://localhost:3000/home   (not allowed method)
+HTTP/1.1 405 Method Not Allowed
+Content-Type: text/html; charset=utf-8
+Content-Length: 1350
+X-Content-Type-Options: nosniff
+Allow: GET, HEAD
+Date: Thu, 24 Dec 2026 09:17:26 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+$ curl -I http://localhost:3000/css/style.css   (css file)
+HTTP/1.1 200 OK
+Content-Type: text/css; charset=utf-8
+Content-Length: 5355
+X-Content-Type-Options: nosniff
+Date: Thu, 24 Dec 2026 09:17:26 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+
+---- 3. Error handling: page file missing on the disk (500 test) ----
+$ curl -i http://localhost:3000/about   (about.html was moved away)
+HTTP/1.1 500 Internal Server Error
+Content-Type: text/html; charset=utf-8
+Content-Length: 1357
+X-Content-Type-Options: nosniff
+Date: Thu, 24 Dec 2026 09:17:26 GMT
+Connection: keep-alive
+
+$ curl -i http://localhost:3000/about   (file put back, server still running)
+HTTP/1.1 200 OK
+
+---- 4. Server console log (one line for every request) ----
+Server is running at http://localhost:3000
+Try: /home  /about  /contact  /services  /api/status
+[2026-12-24T09:17:26.219Z] GET /home 200 8ms
+[2026-12-24T09:17:26.224Z] GET /about 200 1ms
+[2026-12-24T09:17:26.231Z] GET /contact 200 0ms
+[2026-12-24T09:17:26.238Z] GET /services 200 0ms
+[2026-12-24T09:17:26.246Z] GET /api/status 200 1ms
+[2026-12-24T09:17:26.253Z] GET / 301 2ms
+[2026-12-24T09:17:26.260Z] GET /pricing 404 1ms
+[2026-12-24T09:17:26.267Z] POST /home 405 1ms
+[2026-12-24T09:17:26.273Z] HEAD /css/style.css 200 1ms
+Error while handling /about: ENOENT: no such file or directory, open '/home/claude/node31/Sameer_Task31/views/about.html'
+[2026-12-24T09:17:26.282Z] GET /about 500 2ms
+[2026-12-24T09:17:26.290Z] GET /about 200 1ms

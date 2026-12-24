@@ -1,0 +1,14 @@
+{
+  "name": "sameer-task31",
+  "version": "1.0.0",
+  "description": "Simple web server built with the Node.js http module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/check-routes.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "ISC"
+}

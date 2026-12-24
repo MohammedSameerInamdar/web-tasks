@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 - Page Not Found</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  {{nav}}
+
+  <main>
+    <section class="error-page">
+      <p class="error-code">404</p>
+      <h1>Oops! Page not found</h1>
+      <p>We could not find <b>{{path}}</b> on this server.</p>
+      <p>The page may have been moved, or the address has a spelling mistake.</p>
+      <a href="/home" class="btn">Go back home</a>
+    </section>
+  </main>
+
+  {{footer}}
+</body>
+</html>
