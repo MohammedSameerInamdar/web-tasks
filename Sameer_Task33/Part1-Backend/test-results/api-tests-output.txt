@@ -1,0 +1,27 @@
+AUTOMATIC API TESTS (npm test)
+Date: 2026-12-26 | Node v22.23.5
+Database used for the test run: MongoDB compatible database on localhost
+
+ok 1 - POST /api/tasks creates a task (201)
+ok 2 - POST ignores id and completed sent by the client
+ok 3 - POST without title returns 400
+ok 4 - POST with empty / too long / wrong type title returns 400
+ok 5 - POST with broken JSON returns 400
+ok 6 - POST with no body returns 400
+ok 7 - GET /api/tasks returns count and tasks
+ok 8 - GET with filter, search and sort
+ok 9 - search treats special characters as normal text
+ok 10 - GET with wrong query values returns 400
+ok 11 - GET /api/tasks/:id returns one task, 404 and 400 for bad ids
+ok 12 - PUT replaces the task
+ok 13 - PUT errors: missing title, unknown field, 404
+ok 14 - PATCH changes only the sent field
+ok 15 - PATCH errors: empty body, wrong type, unknown field, 404
+ok 16 - DELETE /api/tasks/:id deletes a task, then 404
+ok 17 - DELETE /api/tasks?completed=true deletes only completed tasks
+ok 18 - DELETE /api/tasks without completed=true is refused (400)
+ok 19 - health route, root route and unknown route
+ok 20 - CORS header is sent for the allowed React address
+# tests 20
+# pass 20
+# fail 0

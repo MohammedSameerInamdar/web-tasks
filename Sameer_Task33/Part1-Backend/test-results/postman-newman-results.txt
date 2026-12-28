@@ -1,0 +1,108 @@
+POSTMAN COLLECTION RUN (Newman = command line runner of Postman)
+Date: 2026-12-26 | Node v22.23.5
+Backend: http://localhost:5000/api
+
+newman
+
+To-Do List API (Task 33)
+
+Root 1. Health check
+  GET http://localhost:5000/api/health [200 OK, 298B, 23ms]
+  Pass  Status code is 200
+  Pass  Database is connected
+
+Root 2. Add task (POST)
+  POST http://localhost:5000/api/tasks [201 Created, 458B, 22ms]
+  Pass  Status code is 201
+  Pass  Task has an id and completed is false
+
+Root 3. Add task without title (400)
+  POST http://localhost:5000/api/tasks [400 Bad Request, 362B, 4ms]
+  Pass  Status code is 400
+  Pass  Has validation details
+
+Root 4. Get all tasks
+  GET http://localhost:5000/api/tasks [200 OK, 475B, 8ms]
+  Pass  Status code is 200
+  Pass  Has count and tasks
+
+Root 5. Get only pending tasks
+  GET http://localhost:5000/api/tasks?completed=false [200 OK, 475B, 7ms]
+  Pass  Status code is 200
+
+Root 6. Search tasks by title
+  GET http://localhost:5000/api/tasks?search=react [200 OK, 475B, 4ms]
+  Pass  Status code is 200
+
+Root 7. Sort tasks by title
+  GET http://localhost:5000/api/tasks?sort=title [200 OK, 475B, 4ms]
+  Pass  Status code is 200
+
+Root 8. Get one task
+  GET http://localhost:5000/api/tasks/6b300fe0dca26c7d5a93a1ca [200 OK, 453B, 7ms]
+  Pass  Status code is 200
+  Pass  Returns the same task
+
+Root 9. Get one task with a bad id (400)
+  GET http://localhost:5000/api/tasks/123 [400 Bad Request, 329B, 3ms]
+  Pass  Status code is 400
+
+Root 10. Get one task that does not exist (404)
+  GET http://localhost:5000/api/tasks/64b7f0c2a1b2c3d4e5f60718 [404 Not Found, 357B, 5ms]
+  Pass  Status code is 404
+
+Root 11. Update task - full (PUT)
+  PUT http://localhost:5000/api/tasks/6b300fe0dca26c7d5a93a1ca [200 OK, 473B, 11ms]
+  Pass  Status code is 200
+  Pass  Title was changed
+
+Root 12. Mark task as done - partial (PATCH)
+  PATCH http://localhost:5000/api/tasks/6b300fe0dca26c7d5a93a1ca [200 OK, 472B, 8ms]
+  Pass  Status code is 200
+  Pass  Task is completed
+
+Root 13. PATCH with wrong data (400)
+  PATCH http://localhost:5000/api/tasks/6b300fe0dca26c7d5a93a1ca [400 Bad Request, 371B, 2ms]
+  Pass  Status code is 400
+
+Root 14. Delete all completed tasks
+  DELETE http://localhost:5000/api/tasks?completed=true [200 OK, 316B, 5ms]
+  Pass  Status code is 200
+  Pass  deletedCount is a number
+
+Root 15. Delete without completed=true (400)
+  DELETE http://localhost:5000/api/tasks [400 Bad Request, 365B, 2ms]
+  Pass  Status code is 400
+
+Root 16. Add a task to delete
+  POST http://localhost:5000/api/tasks [201 Created, 426B, 5ms]
+  Pass  Status code is 201
+
+Root 17. Delete one task
+  DELETE http://localhost:5000/api/tasks/6b300fe1dca26c7d5a93a1cb [200 OK, 320B, 5ms]
+  Pass  Status code is 200
+  Pass  Success message
+
+Root 18. Delete the same task again (404)
+  DELETE http://localhost:5000/api/tasks/6b300fe1dca26c7d5a93a1cb [404 Not Found, 357B, 5ms]
+  Pass  Status code is 404
+
+---------------------------------------------------------------
+|                         |        executed |          failed |
+--------------------------+-----------------+------------------
+|              iterations |               1 |               0 |
+--------------------------+-----------------+------------------
+|                requests |              18 |               0 |
+--------------------------+-----------------+------------------
+|            test-scripts |              18 |               0 |
+--------------------------+-----------------+------------------
+|      prerequest-scripts |               0 |               0 |
+--------------------------+-----------------+------------------
+|              assertions |              27 |               0 |
+---------------------------------------------------------------
+| total run duration: 436ms                                   |
+---------------------------------------------------------------
+| total data received: 2.7kB (approx)                         |
+---------------------------------------------------------------
+| average response time: 7ms [min: 2ms, max: 23ms, s.d.: 5ms] |
+---------------------------------------------------------------

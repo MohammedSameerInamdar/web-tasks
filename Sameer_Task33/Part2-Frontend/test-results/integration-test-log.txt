@@ -1,0 +1,30 @@
+INTEGRATION TEST: React app + backend + database in a real browser
+Date: 2026-12-26
+Steps: start database, start backend, open the built React app in Chrome, use it like a user, check the backend data after each step
+
+PASS  Loading spinner is shown while waiting for the server
+PASS  Slow server note is shown after a few seconds
+PASS  Empty database shows the empty message
+PASS  Add task works, newest first  ->  ['Buy notebook', 'Finish React assignment']
+PASS  Form is cleared after adding
+PASS  Backend really has 2 tasks (synced)
+PASS  Empty title shows a message and sends nothing
+PASS  The message disappears when the user starts typing
+PASS  Tick a task as completed (PATCH)  ->  ['Finish React assignment']
+PASS  Pending filter
+PASS  Completed filter
+PASS  Search (server side, not case sensitive)
+PASS  Search with no result shows a message
+PASS  Edit with empty title shows a message
+PASS  Edit a task (PUT), status stays completed
+PASS  Data is still there after reloading the page (saved in MongoDB)
+PASS  Delete a task
+PASS  Clear completed removes only completed tasks  ->  []
+PASS  Add while the server is down shows an error  ->  Could not add the task: Cannot reach the server. Check your internet connection 
+PASS  Form keeps the text so the user can try again
+PASS  Loading the list while the server is down shows an error with Try again
+PASS  After the server is back, the list loads again
+PASS  Mobile: no horizontal scroll
+PASS  No JavaScript errors in the console  ->  []
+
+24 of 24 checks passed
