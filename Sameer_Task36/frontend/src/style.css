@@ -1,0 +1,6 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #eef1f6; color: #1d2433; }
+main { max-width: 380px; margin: 60px auto; padding: 24px; background: #fff; border-radius: 10px; text-align: center; }
+input, button { display: block; width: 100%; padding: 10px; margin-bottom: 10px; font: inherit; border-radius: 6px; border: 1px solid #c3cbd9; }
+button { background: #2f4b9c; color: #fff; border: none; cursor: pointer; }
+.plain { background: none; color: #2f4b9c; }
